@@ -105,6 +105,37 @@ gh project item-add NUMBER --owner OWNER \
 Grouping a view by Milestone and the "item closed sets Status to Done" workflow
 are set in the Project's own settings on the site.
 
+## Continuous integration
+
+Actions are free on public repos and limited on private ones, so the two differ
+in when checks run, not in what they check.
+
+| | Private repos | Public repos |
+| --- | --- | --- |
+| **Draft PRs** | Nothing runs; run the checks locally before each push | Checks run |
+| **Ready PRs** | Full checks, then again on each push | Full checks on every push |
+| **After a merge** | Nothing; merge only a branch that is up to date with `main` and green | Full checks again |
+| **Container images** | On PRs that touch what the image is built from, and on release | Same, or on every PR |
+
+Every workflow, in every repo:
+
+- **Pins actions to a full commit**, with the version in a comment:
+  `uses: actions/checkout@<40-character sha> # v7.0.1`. A tag can be moved to
+  other code; a commit cannot. One grouped Dependabot or Renovate PR a month
+  moves the pins.
+- **Starts from `permissions: contents: read`** and adds more only on the job
+  that needs it.
+- **Sets `timeout-minutes` on every job**, about twice its normal time or more.
+- **Cancels a PR's older run** when a newer push arrives. It never cancels a
+  release. A workflow that another one calls several times in one run needs the
+  group on the job, with the matrix value in it, or the calls cancel each other.
+- **Caches downloads**, for example `cache: npm` on `actions/setup-node`.
+- **Keeps the full check near 10 minutes.** Skip docs-only changes only where no
+  test reads the docs.
+
+Merge small and often. PRs that each pass alone can still break once combined,
+so finish and merge one before starting several more.
+
 ## Filing from the command line
 
 Templates resolve through the GitHub API, so these work in any repo owned by this
