@@ -63,6 +63,48 @@ gh issue create -T Feature --title "feat: ..." --label enhancement \
   --milestone "v1.1 Search and navigation"
 ```
 
+### Before the first launch: phases
+
+Getting a new product to its first release is too much for one milestone. Slice
+it into phase milestones, each an end-to-end piece that works by itself:
+`v0.1 Foundation`, `v0.2 <Theme>`, and so on up to `v1.0 <Launch theme>`. The
+`v1.0` milestone holds launch work only (end-to-end tests, backups, checklists),
+not ideas.
+
+- **Ideas that arrive mid-build are parked, not folded in.** File them in the
+  next version's milestone (`v1.1 After launch`) so the launch scope stays the
+  one that was designed. If an idea needs a design first, say so in the issue.
+- **After launch, go back to one milestone per release.** Keep adding issues to
+  it, and ship when it is 100% done.
+
+### Projects: one view over several milestones
+
+An issue belongs to one milestone, so phase milestones give no single picture
+of progress toward `v1.0`. When that picture is wanted, add a GitHub Project
+over them. Milestones stay the roadmap; the Project is a view, not a second
+source.
+
+- **Use one** for the run-up to a first launch, or later for something as large
+  as a rewrite. Three levels: issues, phase milestones, one Project.
+- **Skip it** after launch. A release milestone is enough; do not create a
+  Project for it.
+- **It is optional and short-lived.** Name it `<Product> v1.0`, link it to the
+  repo, add every issue in the phase milestones (leave out the parked ones),
+  group the view by Milestone, and close it when the release ships.
+- **Projects are not files.** Nothing in this repo creates one; they live in
+  GitHub and are made through the site or `gh project`. That needs the
+  `project` scope: `gh auth refresh -h github.com -s project`.
+
+```bash
+gh project create --owner OWNER --title "Product v1.0"
+gh project link NUMBER --owner OWNER --repo OWNER/REPO
+gh project item-add NUMBER --owner OWNER \
+  --url https://github.com/OWNER/REPO/issues/12
+```
+
+Grouping a view by Milestone and the "item closed sets Status to Done" workflow
+are set in the Project's own settings on the site.
+
 ## Filing from the command line
 
 Templates resolve through the GitHub API, so these work in any repo owned by this

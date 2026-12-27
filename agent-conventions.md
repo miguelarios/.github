@@ -51,6 +51,14 @@ Rules that apply to every issue and PR here:
 - Every issue goes in a milestone (`--milestone "v<major>.<minor> <Theme>"`).
   Milestones are the roadmap; do not add a `ROADMAP.md`. File work as issues
   before building it.
+- Before a first launch, milestones are phases (`v0.1 Foundation` up to
+  `v1.0`). Park ideas that arrive mid-build in the next version's milestone
+  (`v1.1 After launch`); do not fold them into the build.
+- A GitHub Project is only a view over several phase milestones, for a first
+  launch or a rewrite. Do not create one for an ordinary release, and never
+  treat it as the roadmap. Details in CONTRIBUTING.md.
+- A PR that finishes several issues lists `Closes #N` for each, one per line,
+  or the milestones show work as open that is done.
 - The verification section holds the real command and its real output. Never
   write "tested locally" or claim a passing test without pasting it. State
   explicitly what you could not verify.
