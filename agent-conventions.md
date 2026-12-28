@@ -62,5 +62,8 @@ Rules that apply to every issue and PR here:
 - The verification section holds the real command and its real output. Never
   write "tested locally" or claim a passing test without pasting it. State
   explicitly what you could not verify.
+- Workflows follow "Continuous integration" in CONTRIBUTING.md: actions pinned to a
+  commit, read-only permissions, a timeout on every job. In a private repo open PRs
+  as drafts and run the checks locally; mark one ready when it is done.
 - Redact tokens, API keys, and internal hostnames before pasting logs.
 ```
