@@ -65,5 +65,7 @@ Rules that apply to every issue and PR here:
 - Workflows follow "Continuous integration" in CONTRIBUTING.md: actions pinned to a
   commit, read-only permissions, a timeout on every job. In a private repo open PRs
   as drafts and run the checks locally; mark one ready when it is done.
+- Releases follow "Releases" in CONTRIBUTING.md: merging a PR that raises the version
+  and adds its changelog section is the release. Never push a release tag by hand.
 - Redact tokens, API keys, and internal hostnames before pasting logs.
 ```

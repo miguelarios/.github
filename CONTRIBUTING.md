@@ -136,6 +136,46 @@ Every workflow, in every repo:
 Merge small and often. PRs that each pass alone can still break once combined,
 so finish and merge one before starting several more.
 
+## Releases
+
+This applies to every repo that publishes versions: a container image, a
+package, or both. **Merging a PR that raises the version is the release.**
+Nobody pushes a tag by hand, so a cloud session can prepare a whole release and
+the owner ships it by merging.
+
+Every release workflow:
+
+- **Runs on a push to `main`** and releases when the version in the version file
+  (`package.json`, `pyproject.toml`) has no tag yet. In a private repo, filter it
+  with `paths:` to the version file, so other merges use no Actions minutes.
+- **Needs a changelog entry.** `CHANGELOG.md` has a `## <version>` section, with
+  the date after it if wanted. The workflow fails before publishing anything if
+  the section is missing.
+- **Publishes first and tags last**: package, then image, then the `v<version>`
+  tag and a GitHub release whose notes are the changelog section. A tag then
+  always means the version shipped. Build from the merged commit, since the tag
+  does not exist yet.
+- **Can be run again** with `workflow_dispatch`. A rerun skips what is already
+  published and finishes the rest.
+- **Uses GitHub's own access**: `GITHUB_TOKEN` for tags, releases and `ghcr.io`,
+  and trusted publishing for npm and PyPI. No stored publishing tokens.
+- **Tags every image with its exact version**, without the `v`. Public repos also
+  move `latest`, but never to a prerelease or an older version. Deployments pin
+  the exact version, never `latest`.
+
+Differences that are fine:
+
+- **Several products in one repo:** each has its own version, changelog and tag,
+  `<package>/v<version>`, for example `email-mcp/v2.4.0`. A shared library is
+  published before the packages that use it.
+- **One product with several images:** one version and one tag cover all of them.
+- **An app whose every PR raises the version:** releasing on merge would build an
+  image almost every time. Build on a schedule or by hand instead, and say so in
+  that repo's `CLAUDE.md`.
+
+When moving an existing repo to this, check that its current version is already
+tagged. If it is not, the first run releases it.
+
 ## Filing from the command line
 
 Templates resolve through the GitHub API, so these work in any repo owned by this
